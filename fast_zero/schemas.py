@@ -79,6 +79,8 @@ class HabilidadeCreate(BaseModel):
 
 
 class HabilidadePublic(HabilidadeCreate):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     personagem_id: int
 
@@ -95,6 +97,8 @@ class ItemCreate(BaseModel):
 
 
 class ItemPublic(ItemCreate):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     personagem_id: int
 
@@ -152,6 +156,8 @@ class PersonagemUpdate(BaseModel):
 
 
 class PersonagemPublic(PersonagemCreate):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     proprietario_id: int
     criado_em: datetime
@@ -188,6 +194,8 @@ class CampanhaSchema(BaseModel):
 
 
 class CampanhaPublic(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     nome: str
     sistema: str

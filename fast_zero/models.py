@@ -24,6 +24,18 @@ class Usuario:
 
 
 @table_registry.mapped_as_dataclass
+class Token:
+    __tablename__ = "tokens"
+
+    id: Mapped[int] = mapped_column(init=False, primary_key=True)
+    token: Mapped[str] = mapped_column(unique=True)
+    usuario_id: Mapped[int] = mapped_column(ForeignKey("usuarios.id"))
+    criado_em: Mapped[datetime] = mapped_column(
+        init=False, server_default=func.now()
+    )
+
+
+@table_registry.mapped_as_dataclass
 class Campanha:
     __tablename__ = "campanhas"
 
